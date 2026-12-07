@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NudgePay — منصة التحصيل الذكي للفواتير والمستحقات للشركات</title>
+  <meta name="description" content="NudgePay شريكك التقني الذكي لأتمتة متابعة الفواتير الآجلة عبر واتساب بنبرة عربية لبقة وروابط دفع محلية." />
+
+  <!-- Custom NudgePay SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' rx='88' fill='%23B5D329'/%3E%3Cg fill='%23000000'%3E%3Crect x='135' y='88' width='65' height='112'/%3E%3Crect x='200' y='200' width='65' height='112'/%3E%3Cpolygon points='200,135 248,80 318,80 318,150 265,200 265,135'/%3E%3Cpolygon points='200,265 152,320 82,320 82,250 135,200 135,265'/%3E%3C/g%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Cairo (Arabic) & Plus Jakarta Sans (English/Numbers) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            nudgeBlack: '#0A0E17',
+            nudgeSurface: '#111827',
+            nudgeLime: '#B5D329',
+            nudgeLimeHover: '#C4E335',
+            nudgeOlive: '#3F6212',
+          },
+          fontFamily: {
+            arabic: ['Cairo', 'sans-serif'],
+            latin: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #FFFFFF;
+      color: #0F172A;
+      overflow-x: hidden;
+    }
+
+    .font-latin {
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Subtle architectural grid for dark hero */
+    .hero-grid {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* Radial lime ambient glow */
+    .hero-glow {
+      background: radial-gradient(circle at 22% 35%, rgba(181, 211, 41, 0.16) 0%, rgba(181, 211, 41, 0.04) 38%, rgba(10, 14, 23, 0) 70%);
+    }
+
+    /* Glassmorphism card */
+    .glass-card {
+      background: rgba(17, 24, 39, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Smooth scroll reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0A0E17;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #B5D329;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#B5D329] selection:text-[#0A0E17]">
+
+  <!-- ==================== STICKY GLASSMORPHIC HEADER ==================== -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 bg-[#0A0E17]/85 backdrop-blur-md border-b border-white/10 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+
+        <!-- Brand Logo Lockup -->
+        <a href="#home" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-10 h-10 rounded-xl bg-[#B5D329] flex items-center justify-center shadow-lg shadow-[#B5D329]/20 group-hover:scale-105 transition-transform">
+            <svg class="w-7 h-7" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="NudgePay Logo">
+              <g fill="#000000">
+                <rect x="135" y="88" width="65" height="112" />
+                <rect x="200" y="200" width="65" height="112" />
+                <polygon points="200,135 248,80 318,80 318,150 265,200 265,135" />
+                <polygon points="200,265 152,320 82,320 82,250 135,200 135,265" />
+              </g>
+            </svg>
+          </div>
+          <span dir="ltr" class="font-latin text-2xl tracking-tight inline-flex items-baseline">
+            <span class="font-light text-white/90">Nudge</span><span class="font-extrabold text-white">Pay</span>
+          </span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-300">
+          <a href="#home" class="hover:text-[#B5D329] transition-colors">الرئيسية</a>
+          <a href="#about" class="hover:text-[#B5D329] transition-colors">من نحن</a>
+          <a href="#services" class="hover:text-[#B5D329] transition-colors">خدماتنا</a>
+          <a href="#how-it-works" class="hover:text-[#B5D329] transition-colors">كيف نعمل</a>
+          <a href="#contact" class="hover:text-[#B5D329] transition-colors">تواصل معنا</a>
+        </nav>
+
+        <!-- Primary CTA + Mobile Toggle -->
+        <div class="flex items-center gap-3">
+          <a href="#contact" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-[#B5D329] hover:bg-[#C4E335] text-[#0A0E17] font-extrabold text-sm shadow-lg shadow-[#B5D329]/20 transition-all hover:-translate-y-0.5">
+            تواصل معنا
+          </a>
+
+          <!-- Mobile Hamburger Button -->
+          <button id="mobile-menu-btn" type="button" aria-label="فتح القائمة" class="md:hidden p-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-white border border-white/10 transition-colors">
+            <svg id="icon-menu-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="icon-menu-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-[#0A0E17] border-b border-white/10 px-4 pt-2 pb-6 space-y-2">
+      <a href="#home" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-white/5 hover:text-[#B5D329] font-semibold">الرئيسية</a>
+      <a href="#about" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-white/5 hover:text-[#B5D329] font-semibold">من نحن</a>
+      <a href="#services" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-white/5 hover:text-[#B5D329] font-semibold">خدماتنا</a>
+      <a href="#how-it-works" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-white/5 hover:text-[#B5D329] font-semibold">كيف نعمل</a>
+      <a href="#contact" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-white/5 hover:text-[#B5D329] font-semibold">تواصل معنا</a>
+      <div class="pt-2">
+        <a href="#contact" class="mobile-link block w-full text-center px-5 py-3 rounded-xl bg-[#B5D329] text-[#0A0E17] font-extrabold text-sm">اطلب عرضاً أو تجربة</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION (DARK NEO-FINTECH) ==================== -->
+  <section id="home" class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 bg-[#0A0E17] text-white overflow-hidden">
+    <!-- Background Grid & Glow -->
+    <div class="absolute inset-0 hero-grid pointer-events-none"></div>
+    <div class="absolute inset-0 hero-glow pointer-events-none"></div>
+
+    <!-- Subtle Giant Watermark SVG Logo -->
+    <div class="absolute -left-24 top-1/2 -translate-y-1/2 w-[520px] h-[520px] opacity-[0.035] pointer-events-none select-none">
+      <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g fill="#B5D329">
+          <rect x="135" y="88" width="65" height="112" />
+          <rect x="200" y="200" width="65" height="112" />
+          <polygon points="200,135 248,80 318,80 318,150 265,200 265,135" />
+          <polygon points="200,265 152,320 82,320 82,250 135,200 135,265" />
+        </g>
+      </svg>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+        <!-- Right Column (RTL Text Content) -->
+        <div class="lg:col-span-7 space-y-7 text-right">
+          <!-- Refined Badge -->
+          <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs sm:text-sm font-semibold text-slate-200">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#B5D329] opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#B5D329]"></span>
+            </span>
+            <span>منصة التحصيل الذكي للشركات (B2B FinTech)</span>
+          </div>
+
+          <!-- Headline -->
+          <h1 class="text-4xl sm:text-5xl lg:text-[3.5rem] font-black leading-[1.22] tracking-tight text-white">
+            حصّل مستحقاتك في موعدها..
+            <span class="text-[#B5D329] inline-block">بدون إحراج</span>
+            وبأعلى احترافية
+          </h1>
+
+          <!-- Subtitle -->
+          <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl font-normal">
+            <span dir="ltr" class="font-latin font-bold text-white">NudgePay</span> شريكك التقني الذكي لأتمتة متابعة الفواتير الآجلة عبر واتساب بنبرة عربية لبقة وروابط دفع محلية، لتحافظ على سيولة شركتك وعلاقتك بعملائك في آنٍ واحد.
+          </p>
+
+          <!-- CTA Buttons -->
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#contact" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-[#B5D329] hover:bg-[#C4E335] text-[#0A0E17] font-extrabold text-base shadow-xl shadow-[#B5D329]/20 transition-all hover:-translate-y-0.5">
+              <span>اطلب عرضاً أو تجربة</span>
+              <svg class="w-5 h-5 rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </a>
+            <a href="#services" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-white/5 hover:bg-white/10 text-white border border-white/15 font-bold text-base transition-all">
+              <span>استكشف خدماتنا</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Left Column (Minimalist Floating Neo-FinTech "Nudge Flow" Glass Card) -->
+        <div class="lg:col-span-5">
+          <div class="relative mx-auto max-w-md">
+            <!-- Soft back glow -->
+            <div class="absolute -inset-1 rounded-3xl bg-gradient-to-tr from-[#B5D329]/30 via-emerald-500/10 to-transparent blur-xl opacity-70"></div>
+
+            <!-- Main Glass Card -->
+            <div class="relative glass-card rounded-3xl p-6 shadow-2xl space-y-5">
+              <!-- Top Invoice Pill -->
+              <div class="flex items-center justify-between gap-2 pb-4 border-b border-white/10">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-8 h-8 rounded-lg bg-[#B5D329] flex items-center justify-center">
+                    <svg class="w-5 h-5" viewBox="0 0 400 400" fill="none">
+                      <g fill="#000000">
+                        <rect x="135" y="88" width="65" height="112" />
+                        <rect x="200" y="200" width="65" height="112" />
+                        <polygon points="200,135 248,80 318,80 318,150 265,200 265,135" />
+                        <polygon points="200,265 152,320 82,320 82,250 135,200 135,265" />
+                      </g>
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-xs text-slate-400 font-medium">فاتورة مستحقة</p>
+                    <p class="text-sm font-bold text-white font-latin" dir="ltr">#INV-2026</p>
+                  </div>
+                </div>
+                <div class="text-left">
+                  <span class="inline-flex items-center px-3 py-1 rounded-full bg-white/10 text-[#B5D329] font-latin font-bold text-sm">
+                    18,500 ج.م
+                  </span>
+                </div>
+              </div>
+
+              <!-- Polite WhatsApp Nudge Bubble -->
+              <div class="bg-[#162032] border border-white/10 rounded-2xl p-4 space-y-3">
+                <div class="flex items-center justify-between text-xs text-slate-400">
+                  <span class="inline-flex items-center gap-1.5 text-emerald-400 font-semibold">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    رسالة واتساب تلقائية لبقة
+                  </span>
+                  <span class="font-latin">10:15 AM</span>
+                </div>
+                <p class="text-sm text-slate-200 leading-relaxed">
+                  أهلاً أ/ كريم، نود تذكيركم بلطف بموعد سداد فاتورة <span class="font-latin font-semibold text-white">#INV-2026</span> بقيمة <span class="font-latin font-semibold text-[#B5D329]">18,500 ج.م</span>. يمكنكم السداد بضغطة واحدة عبر إنستاباي أو تحديد الموعد المناسب لكم.
+                </p>
+
+                <!-- Interactive Pill Buttons -->
+                <div class="flex flex-wrap gap-2 pt-1">
+                  <button type="button" id="demo-btn-paid" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#B5D329] text-[#0A0E17] transition-all cursor-pointer">
+                    💳 سداد عبر إنستاباي
+                  </button>
+                  <button type="button" id="demo-btn-promise" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10 transition-all cursor-pointer">
+                    📅 تحديد موعد سداد
+                  </button>
+                </div>
+              </div>
+
+              <!-- Live Status Transition Indicator -->
+              <div id="hero-status-bar" class="rounded-2xl p-4 border transition-all duration-500 bg-emerald-500/10 border-emerald-400/30">
+                <div class="flex items-center gap-3">
+                  <div id="hero-status-icon" class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p id="hero-status-title" class="text-xs sm:text-sm font-bold text-emerald-300">
+                      ✅ تم السداد عبر إنستاباي — تم إيقاف التذكير تلقائياً
+                    </p>
+                    <p id="hero-status-sub" class="text-xs text-slate-400 mt-0.5">
+                      تحديث فوري للوحة المتابعة بدون أي تدخل يدوي
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== IMPACT METRICS STRIP ==================== -->
+  <section class="bg-[#111827] border-y border-white/10 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-0 lg:divide-x lg:divide-x-reverse lg:divide-white/10">
+
+        <div class="text-center lg:px-6 reveal">
+          <div class="font-latin text-3xl sm:text-4xl font-extrabold text-[#B5D329]" dir="ltr">98%</div>
+          <p class="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed">معدل قراءة رسائل واتساب مقارنة بـ 20% للإيميل</p>
+        </div>
+
+        <div class="text-center lg:px-6 reveal">
+          <div class="font-latin text-3xl sm:text-4xl font-extrabold text-[#B5D329]" dir="ltr">2x</div>
+          <p class="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed">سرعة أعلى في دورة تحصيل المستحقات الآجلة</p>
+        </div>
+
+        <div class="text-center lg:px-6 reveal">
+          <div class="font-latin text-3xl sm:text-4xl font-extrabold text-[#B5D329]" dir="ltr">0%</div>
+          <p class="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed">إحراج في المتابعة مع الحفاظ التام على علاقة العميل</p>
+        </div>
+
+        <div class="text-center lg:px-6 reveal">
+          <div class="font-latin text-3xl sm:text-4xl font-extrabold text-[#B5D329]" dir="ltr">100%</div>
+          <p class="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed">اعتماد على واجهة Meta WhatsApp الرسمية وتشفير كامل</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 1: من نحن (ABOUT US) ==================== -->
+  <section id="about" class="py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 items-start">
+
+        <!-- Story & Vision Column -->
+        <div class="lg:col-span-6 space-y-6 reveal">
+          <span class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-[#B5D329]/20 text-[#3F6212] font-bold text-xs">
+            من نحن
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-black text-[#0F172A] leading-snug">
+            نحل أزمة السيولة الصامتة التي تواجه الشركات والوكالات في منطقتنا
+          </h2>
+          <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+            وُلدت <span dir="ltr" class="font-latin font-bold text-[#0F172A]">NudgePay</span> كشركة تقنية مالية متخصصة (B2B FinTech SaaS) لمعالجة التحدي الأكبر الذي يعيق نمو الوكالات والشركات الصغيرة والمتوسطة في مصر والشرق الأوسط: تأخر تحصيل الفواتير الآجلة، والإحراج الثقافي والمهني المصاحب لمطاردة العملاء يدوياً.
+          </p>
+          <p class="text-slate-600 text-base leading-relaxed">
+            استلهمنا فلسفتنا من <strong class="text-[#0F172A]">«نظرية الدفعة اللطيفة» (Nudge Theory)</strong>؛ لأن أغلب العملاء لا يماطلون بسوء نية، بل يحتاجون فقط إلى تذكير منظم، بلباقة عالية، وفي القناة التي يقرأونها فعلياً، مع وسيلة سداد فورية وسلسة.
+          </p>
+        </div>
+
+        <!-- 3 Company Pillars Column -->
+        <div class="lg:col-span-6 space-y-5">
+          <!-- Pillar 1 -->
+          <div class="reveal p-6 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#3F6212]/40 hover:shadow-lg transition-all flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-[#0A0E17] text-[#B5D329] flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="text-lg font-extrabold text-[#0F172A]">قوة التنفيذ التقني</h3>
+                <span class="font-latin text-xs font-bold text-[#3F6212] bg-[#B5D329]/25 px-2.5 py-0.5 rounded-full">Tech Muscle</span>
+              </div>
+              <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                بنية سحابية آمنة ومستقرة مبنية لأتمتة التحصيل بدقة وموثوقية، مع التزام كامل بمعايير الأمان والاعتماد الرسمي.
+              </p>
+            </div>
+          </div>
+
+          <!-- Pillar 2 -->
+          <div class="reveal p-6 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#3F6212]/40 hover:shadow-lg transition-all flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-[#0A0E17] text-[#B5D329] flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+              </svg>
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="text-lg font-extrabold text-[#0F172A]">روح التصميم</h3>
+                <span class="font-latin text-xs font-bold text-[#3F6212] bg-[#B5D329]/25 px-2.5 py-0.5 rounded-full">Design Soul</span>
+              </div>
+              <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                تجربة استخدام عربية سلسة وأنيقة تعكس احترافية شركتك وهويتها أمام عملائك في كل رسالة وتفاعل.
+              </p>
+            </div>
+          </div>
+
+          <!-- Pillar 3 -->
+          <div class="reveal p-6 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#3F6212]/40 hover:shadow-lg transition-all flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-[#0A0E17] text-[#B5D329] flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+              </svg>
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="text-lg font-extrabold text-[#0F172A]">عقلية البيزنس</h3>
+                <span class="font-latin text-xs font-bold text-[#3F6212] bg-[#B5D329]/25 px-2.5 py-0.5 rounded-full">Business Mindset</span>
+              </div>
+              <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                حلول مصممة خصيصاً لواقع السوق المصري والعربي وتدفقاته النقدية، لتركز على النمو بدلاً من مطاردة المتأخرات.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 2: خدماتنا المتاحة (CURATED BENTO GRID) ==================== -->
+  <section id="services" class="py-24 bg-[#F8FAFC] border-y border-[#E2E8F0]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Section Heading -->
+      <div class="max-w-3xl mb-14 space-y-4 reveal">
+        <span class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-[#B5D329]/20 text-[#3F6212] font-bold text-xs">
+          خدماتنا المتاحة
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-black text-[#0F172A]">
+          حلول أساسية جاهزة للانطلاق.. وقابلة للتوسع حسب احتياجك
+        </h2>
+        <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+          نقدم مجموعة مختارة من الخدمات الأساسية المتاحة للشركات والوكالات اليوم، مع إمكانية توفير حلول وتكاملات إضافية مخصصة للشركات النامية عند التواصل معنا.
+        </p>
+      </div>
+
+      <!-- 4-Card Bento Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- Service 1 -->
+        <div class="reveal bg-white rounded-3xl p-8 border border-[#E2E8F0] hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-[#B5D329]/20 text-[#3F6212] flex items-center justify-center mb-6">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-extrabold text-[#0F172A] mb-3">التذكير والتصعيد الذكي عبر واتساب</h3>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+              رسائل تذكير آلية باسم شركتك بنبرة عربية لبقة ومتدرجة قبل وبعد موعد الاستحقاق، تصل لعميلك في القناة التي يقرأها فعلاً وباحترافية كاملة.
+            </p>
+          </div>
+          <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-[#3F6212]">
+            <span>متاح الآن للشركات والوكالات</span>
+            <span>●</span>
+          </div>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="reveal bg-white rounded-3xl p-8 border border-[#E2E8F0] hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-[#B5D329]/20 text-[#3F6212] flex items-center justify-center mb-6">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-extrabold text-[#0F172A] mb-3">روابط السداد المحلي الفوري</h3>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+              تسهيل الدفع بضغطة واحدة عبر الخيارات الأكثر استخداماً في السوق المحلي (إنستاباي، فوري، والتحويلات/البطاقات) لتقليص زمن السداد وإزالة أي عوائق.
+            </p>
+          </div>
+          <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-[#3F6212]">
+            <span>يدعم وسائل الدفع المحلية</span>
+            <span>●</span>
+          </div>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="reveal bg-white rounded-3xl p-8 border border-[#E2E8F0] hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-[#B5D329]/20 text-[#3F6212] flex items-center justify-center mb-6">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-extrabold text-[#0F172A] mb-3">توثيق وعود السداد والإيقاف التلقائي</h3>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+              أزرار تفاعلية تتيح للعميل تأكيد السداد أو تحديد موعد جديد بوضوح، مع إيقاف فوري لأي رسائل متابعة بمجرد التسوية لضمان عدم إزعاج العميل أبداً.
+            </p>
+          </div>
+          <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-[#3F6212]">
+            <span>تحديث فوري وتلقائي للحالة</span>
+            <span>●</span>
+          </div>
+        </div>
+
+        <!-- Service 4: Dark Signature Teaser Card -->
+        <div class="reveal bg-[#0A0E17] text-white rounded-3xl p-8 border border-[#B5D329]/30 shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute -left-10 -bottom-10 w-44 h-44 rounded-full bg-[#B5D329]/15 blur-2xl pointer-events-none"></div>
+          <div class="relative">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#B5D329]/15 text-[#B5D329] text-xs font-bold mb-5">
+              <span>✨ والمزيد عند التواصل</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-white mb-3">حلول متقدمة وتكاملات للشركات</h3>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              هل تستخدم نظاماً محاسبياً أو تحتاج لتخصيص أوسع؟ نوفر حلول ربط وتقارير متقدمة وبوابات عملاء مخصصة للوكالات والشركات النامية — تواصل معنا لاكتشاف الباقة المناسبة لنشاطك.
+            </p>
+          </div>
+          <div class="relative mt-8">
+            <a href="#contact" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#B5D329] hover:bg-[#C4E335] text-[#0A0E17] font-extrabold text-sm transition-all">
+              <span>تواصل معنا لمعرفة المزيد</span>
+              <svg class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 3: كيف نعمل؟ (3-STEP TIMELINE) ==================== -->
+  <section id="how-it-works" class="py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center max-w-2xl mx-auto mb-16 space-y-4 reveal">
+        <span class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-[#B5D329]/20 text-[#3F6212] font-bold text-xs">
+          كيف نعمل؟
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-black text-[#0F172A]">
+          ثلاث خطوات بسيطة لتحويل الفواتير إلى سيولة
+        </h2>
+        <p class="text-slate-600 text-base">
+          صممنا التجربة لتبدأ العمل خلال دقائق بدون إعدادات معقدة أو تغيير في طريقة عمل فريقك.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+        <!-- Step 01 -->
+        <div class="reveal relative p-8 rounded-3xl bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#0A0E17]/30 transition-all">
+          <div class="font-latin text-5xl font-black text-[#B5D329] mb-5 select-none" style="-webkit-text-stroke: 1px #3F6212;">01</div>
+          <h3 class="text-xl font-extrabold text-[#0F172A] mb-3">أضف فواتيرك بسهولة</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            ارفع شيت الفواتير الخاص بك أو اربط نظامك خلال دقائق بدون أي تعقيد تقني.
+          </p>
+        </div>
+
+        <!-- Step 02 -->
+        <div class="reveal relative p-8 rounded-3xl bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#0A0E17]/30 transition-all">
+          <div class="font-latin text-5xl font-black text-[#B5D329] mb-5 select-none" style="-webkit-text-stroke: 1px #3F6212;">02</div>
+          <h3 class="text-xl font-extrabold text-[#0F172A] mb-3">NudgePay يتابع بلباقة</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            تذكيرات متدرجة باسم شركتك على واتساب بنبرة مهنية لبقة مع رابط سداد مباشر.
+          </p>
+        </div>
+
+        <!-- Step 03 -->
+        <div class="reveal relative p-8 rounded-3xl bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#0A0E17]/30 transition-all">
+          <div class="font-latin text-5xl font-black text-[#B5D329] mb-5 select-none" style="-webkit-text-stroke: 1px #3F6212;">03</div>
+          <h3 class="text-xl font-extrabold text-[#0F172A] mb-3">استلم مستحقاتك وتوقف المتابعة</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            تحديث فوري لحالة التحصيل وإيقاف تلقائي للتصعيد بمجرد تأكيد السداد أو الوعد به.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 4: لمن صُممت NudgePay؟ (TARGET INDUSTRIES) ==================== -->
+  <section id="industries" class="py-16 bg-[#F8FAFC] border-t border-[#E2E8F0]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <p class="text-xs font-extrabold uppercase tracking-wider text-[#3F6212] mb-3 reveal">قطاعات نخدمها</p>
+      <h2 class="text-2xl sm:text-3xl font-black text-[#0F172A] mb-8 reveal">لمن صُممت <span dir="ltr" class="font-latin">NudgePay</span>؟</h2>
+
+      <div class="flex flex-wrap items-center justify-center gap-3.5 reveal">
+        <span class="px-5 py-3 rounded-2xl bg-white border border-[#E2E8F0] text-sm font-bold text-[#0F172A] shadow-sm">
+          📣 وكالات التسويق والإعلان
+        </span>
+        <span class="px-5 py-3 rounded-2xl bg-white border border-[#E2E8F0] text-sm font-bold text-[#0F172A] shadow-sm">
+          💻 شركات البرمجة والتقنية
+        </span>
+        <span class="px-5 py-3 rounded-2xl bg-white border border-[#E2E8F0] text-sm font-bold text-[#0F172A] shadow-sm">
+          📐 المكاتب الاستشارية والهندسية
+        </span>
+        <span class="px-5 py-3 rounded-2xl bg-white border border-[#E2E8F0] text-sm font-bold text-[#0F172A] shadow-sm">
+          📦 شركات التوريدات B2B
+        </span>
+        <span class="px-5 py-3 rounded-2xl bg-white border border-[#E2E8F0] text-sm font-bold text-[#0F172A] shadow-sm">
+          🎓 المراكز التعليمية والأكاديميات
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 5: تواصل معنا (CONTACT HUB) ==================== -->
+  <section id="contact" class="py-24 bg-[#0A0E17] text-white relative overflow-hidden">
+    <div class="absolute inset-0 hero-grid opacity-50 pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+        <!-- Right Column: Direct Contact Info -->
+        <div class="lg:col-span-5 space-y-8 reveal">
+          <div class="space-y-4">
+            <span class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-[#B5D329]/15 text-[#B5D329] font-bold text-xs">
+              تواصل معنا
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-black text-white leading-snug">
+              هل أنت مستعد لتسريع تحصيل فواتير شركتك؟
+            </h2>
+            <p class="text-slate-300 text-base leading-relaxed">
+              تواصل مع فريق <span dir="ltr" class="font-latin font-bold text-white">NudgePay</span> لطلب عرض توضيحي، أو للاستفسار عن الخدمات والحلول المخصصة لنشاطك، أو لبحث فرص الشراكة.
+            </p>
+          </div>
+
+          <!-- Clickable Contact Cards -->
+          <div class="space-y-4">
+            <!-- WhatsApp -->
+            <a href="https://wa.me/201101675940" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all group">
+              <div class="w-12 h-12 rounded-xl bg-[#B5D329]/15 text-[#B5D329] flex items-center justify-center shrink-0 group-hover:bg-[#B5D329] group-hover:text-[#0A0E17] transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
+              </div>
+              <div>
+                <p class="text-xs text-slate-400">واتساب الأعمال المباشر</p>
+                <p class="font-latin font-bold text-white text-base mt-0.5" dir="ltr">+20 110 167 5940</p>
+              </div>
+            </a>
+
+            <!-- Email with Copy Button -->
+            <div class="flex items-center justify-between gap-4 p-4 rounded-2xl bg-white/5 border border-white/10">
+              <a href="mailto:hello@nudgepay.eg" class="flex items-center gap-4 group">
+                <div class="w-12 h-12 rounded-xl bg-[#B5D329]/15 text-[#B5D329] flex items-center justify-center shrink-0 group-hover:bg-[#B5D329] group-hover:text-[#0A0E17] transition-colors">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-xs text-slate-400">البريد الإلكتروني</p>
+                  <p class="font-latin font-bold text-white text-base mt-0.5" dir="ltr">hello@nudgepay.eg</p>
+                </div>
+              </a>
+              <button type="button" id="copy-email-btn" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-[#B5D329] hover:text-[#0A0E17] text-xs font-bold text-slate-200 transition-colors cursor-pointer">
+                نسخ
+              </button>
+            </div>
+
+            <!-- Location & Hours -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                <p class="text-xs text-[#B5D329] font-bold mb-1">الموقع ونطاق العمل</p>
+                <p class="text-sm text-slate-200 leading-relaxed">مصر — نخدم الشركات والوكالات في مصر والشرق الأوسط</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                <p class="text-xs text-[#B5D329] font-bold mb-1">مواعيد التواصل</p>
+                <p class="text-sm text-slate-200 leading-relaxed">الأحد – الخميس<br />9:00 صباحاً – 6:00 مساءً</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Left Column: Interactive Contact Form Card -->
+        <div class="lg:col-span-7 reveal">
+          <div class="bg-white text-[#0F172A] rounded-3xl p-7 sm:p-10 shadow-2xl">
+            <h3 class="text-2xl font-black text-[#0F172A] mb-2">أرسل لنا رسالتك</h3>
+            <p class="text-sm text-slate-600 mb-7">سيتواصل معك فريقنا خلال ساعات العمل الرسمية للرد على استفسارك.</p>
+
+            <!-- Form -->
+            <form id="contact-form" class="space-y-5" novalidate>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="full-name" class="block text-sm font-bold text-slate-700 mb-2">الاسم الكامل <span class="text-red-500">*</span></label>
+                  <input id="full-name" type="text" required placeholder="مثال: أحمد محمود" class="w-full px-4 py-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#0A0E17] focus:ring-2 focus:ring-[#B5D329]/50 outline-none text-sm transition-all" />
+                </div>
+                <div>
+                  <label for="company-name" class="block text-sm font-bold text-slate-700 mb-2">اسم الشركة / النشاط <span class="text-red-500">*</span></label>
+                  <input id="company-name" type="text" required placeholder="مثال: وكالة إبداع للتسويق" class="w-full px-4 py-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#0A0E17] focus:ring-2 focus:ring-[#B5D329]/50 outline-none text-sm transition-all" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="contact-info" class="block text-sm font-bold text-slate-700 mb-2">رقم الواتساب أو البريد الإلكتروني <span class="text-red-500">*</span></label>
+                  <input id="contact-info" type="text" required placeholder="010xxxxxxxx أو name@company.com" class="w-full px-4 py-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#0A0E17] focus:ring-2 focus:ring-[#B5D329]/50 outline-none text-sm transition-all" />
+                </div>
+                <div>
+                  <label for="inquiry-type" class="block text-sm font-bold text-slate-700 mb-2">نوع الاستفسار</label>
+                  <select id="inquiry-type" class="w-full px-4 py-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#0A0E17] focus:ring-2 focus:ring-[#B5D329]/50 outline-none text-sm font-semibold transition-all">
+                    <option value="طلب تجربة مجانية">طلب تجربة مجانية</option>
+                    <option value="الاستفسار عن الخدمات">الاستفسار عن الخدمات</option>
+                    <option value="حلول وتكاملات الشركات">حلول وتكاملات الشركات</option>
+                    <option value="شراكات وأعمال">شراكات وأعمال</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="message" class="block text-sm font-bold text-slate-700 mb-2">تفاصيل رسالتك (اختياري)</label>
+                <textarea id="message" rows="4" placeholder="أخبرنا قليلاً عن نشاطك أو عدد الفواتير الشهرية..." class="w-full px-4 py-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#0A0E17] focus:ring-2 focus:ring-[#B5D329]/50 outline-none text-sm transition-all resize-none"></textarea>
+              </div>
+
+              <!-- Inline Validation Error -->
+              <p id="form-error" class="hidden text-xs font-bold text-red-600 bg-red-50 border border-red-200 px-4 py-2.5 rounded-xl">
+                يرجى ملء جميع الحقول المطلوبة (*) قبل الإرسال.
+              </p>
+
+              <button type="submit" class="w-full py-4 rounded-xl bg-[#B5D329] hover:bg-[#C4E335] text-[#0A0E17] font-extrabold text-base shadow-lg shadow-[#B5D329]/25 transition-all hover:-translate-y-0.5 cursor-pointer">
+                إرسال الطلب الآن
+              </button>
+            </form>
+
+            <!-- In-Page Success State -->
+            <div id="form-success" class="hidden text-center py-10 space-y-4">
+              <div class="w-16 h-16 mx-auto rounded-2xl bg-[#B5D329]/25 text-[#3F6212] flex items-center justify-center">
+                <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </div>
+              <h4 class="text-2xl font-black text-[#0F172A]">تم استلام طلبك بنجاح!</h4>
+              <p class="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
+                شكراً لتواصلك مع <span dir="ltr" class="font-latin font-bold text-[#0F172A]">NudgePay</span>. سيقوم فريقنا بمراجعة تفاصيلك والتواصل معك في أقرب وقت.
+              </p>
+              <button type="button" id="reset-form-btn" class="mt-2 inline-flex items-center px-6 py-2.5 rounded-xl bg-[#0A0E17] text-white text-sm font-bold hover:bg-slate-800 transition-colors cursor-pointer">
+                إرسال رسالة أخرى
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MINIMALIST DARK FOOTER ==================== -->
+  <footer class="bg-[#060910] text-slate-400 border-t border-white/10 py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-10 border-b border-white/10">
+
+        <!-- Brand & Tagline -->
+        <div class="space-y-3">
+          <a href="#home" class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-[#B5D329] flex items-center justify-center">
+              <svg class="w-8 h-8" viewBox="0 0 400 400" fill="none">
+                <g fill="#000000">
+                  <rect x="135" y="88" width="65" height="112" />
+                  <rect x="200" y="200" width="65" height="112" />
+                  <polygon points="200,135 248,80 318,80 318,150 265,200 265,135" />
+                  <polygon points="200,265 152,320 82,320 82,250 135,200 135,265" />
+                </g>
+              </svg>
+            </div>
+            <span dir="ltr" class="font-latin text-2xl tracking-tight inline-flex items-baseline">
+              <span class="font-light text-white/90">Nudge</span><span class="font-extrabold text-white">Pay</span>
+            </span>
+          </a>
+          <p class="text-sm text-slate-400">الدفعة اللطيفة التي تحوّل الفواتير إلى سيولة.</p>
+        </div>
+
+        <!-- Quick Nav Links -->
+        <div class="flex flex-wrap items-center gap-6 text-sm font-semibold">
+          <a href="#home" class="hover:text-[#B5D329] transition-colors">الرئيسية</a>
+          <a href="#about" class="hover:text-[#B5D329] transition-colors">من نحن</a>
+          <a href="#services" class="hover:text-[#B5D329] transition-colors">خدماتنا</a>
+          <a href="#how-it-works" class="hover:text-[#B5D329] transition-colors">كيف نعمل</a>
+          <a href="#contact" class="hover:text-[#B5D329] transition-colors">تواصل معنا</a>
+        </div>
+
+        <!-- Social Icons -->
+        <div class="flex items-center gap-3">
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-[#B5D329] hover:text-[#0A0E17] flex items-center justify-center transition-colors">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+          </a>
+          <a href="https://wa.me/201101675940" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-[#B5D329] hover:text-[#0A0E17] flex items-center justify-center transition-colors">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.19-.31a8.188 8.188 0 0 1-1.26-4.38c.01-4.54 3.7-8.25 8.24-8.25"/></svg>
+          </a>
+          <a href="https://www.facebook.com/profile.php?id=61597333496459" target="_blank" rel="noopener noreferrer" aria-label="facebook" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-[#B5D329] hover:text-[#0A0E17] flex items-center justify-center transition-colors">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>          </a>
+          <a href="mailto:hello@nudgepay.eg" aria-label="Email" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-[#B5D329] hover:text-[#0A0E17] flex items-center justify-center transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <p>© 2026 NudgePay. جميع الحقوق محفوظة.</p>
+        <p>صُمم بعناية لدعم نمو الشركات والوكالات في مصر والشرق الأوسط.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification (for Copy Email feedback) -->
+  <div id="toast" class="fixed bottom-6 left-6 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-[#0A0E17] text-white border border-[#B5D329]/50 px-5 py-3 rounded-xl shadow-2xl text-sm font-bold flex items-center gap-2.5">
+    <span class="w-2.5 h-2.5 rounded-full bg-[#B5D329]"></span>
+    <span id="toast-text">تم نسخ البريد الإلكتروني بنجاح</span>
+  </div>
+
+  <!-- ==================== INTERACTIVE SCRIPTS ==================== -->
+  <script>
+    // 1. Mobile Menu Drawer Toggle
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('icon-menu-open');
+    const iconClose = document.getElementById('icon-menu-close');
+
+    function toggleMobileMenu(forceClose = false) {
+      const isHidden = forceClose ? false : mobileMenu.classList.contains('hidden');
+      if (isHidden) {
+        mobileMenu.classList.remove('hidden');
+        iconOpen.classList.add('hidden');
+        iconClose.classList.remove('hidden');
+      } else {
+        mobileMenu.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      }
+    }
+
+    mobileBtn.addEventListener('click', () => toggleMobileMenu());
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => toggleMobileMenu(true));
+    });
+
+    // 2. Hero Nudge Flow Interactive State Toggle
+    const btnPaid = document.getElementById('demo-btn-paid');
+    const btnPromise = document.getElementById('demo-btn-promise');
+    const statusBar = document.getElementById('hero-status-bar');
+    const statusTitle = document.getElementById('hero-status-title');
+    const statusSub = document.getElementById('hero-status-sub');
+
+    function setHeroState(mode) {
+      if (mode === 'paid') {
+        btnPaid.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-[#B5D329] text-[#0A0E17] transition-all cursor-pointer';
+        btnPromise.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10 transition-all cursor-pointer';
+        statusBar.className = 'rounded-2xl p-4 border transition-all duration-500 bg-emerald-500/10 border-emerald-400/30';
+        statusTitle.className = 'text-xs sm:text-sm font-bold text-emerald-300';
+        statusTitle.textContent = '✅ تم السداد عبر إنستاباي — تم إيقاف التذكير تلقائياً';
+        statusSub.textContent = 'تحديث فوري للوحة المتابعة بدون أي تدخل يدوي';
+      } else {
+        btnPromise.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-[#B5D329] text-[#0A0E17] transition-all cursor-pointer';
+        btnPaid.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10 transition-all cursor-pointer';
+        statusBar.className = 'rounded-2xl p-4 border transition-all duration-500 bg-[#B5D329]/10 border-[#B5D329]/40';
+        statusTitle.className = 'text-xs sm:text-sm font-bold text-[#B5D329]';
+        statusTitle.textContent = '📅 تم توثيق وعد السداد (خلال 48 ساعة) — تم تعليق التصعيد';
+        statusSub.textContent = 'سيتم تذكير العميل بلطف في الموعد الجديد الذي اختاره';
+      }
+    }
+
+    btnPaid.addEventListener('click', () => setHeroState('paid'));
+    btnPromise.addEventListener('click', () => setHeroState('promise'));
+
+    // 3. Copy Email to Clipboard (iFrame-safe using document.execCommand)
+    const copyEmailBtn = document.getElementById('copy-email-btn');
+    const toast = document.getElementById('toast');
+    const toastText = document.getElementById('toast-text');
+    let toastTimer;
+
+    function showToast(msg) {
+      toastText.textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+      }, 2800);
+    }
+
+    copyEmailBtn.addEventListener('click', () => {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = 'hello@nudgepay.eg';
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('تم نسخ hello@nudgepay.eg بنجاح');
+      } catch (err) {
+        showToast('البريد الإلكتروني: hello@nudgepay.eg');
+      }
+      document.body.removeChild(tempInput);
+    });
+
+    // 4. Contact Form Validation & In-Page Success State
+    const contactForm = document.getElementById('contact-form');
+    const formError = document.getElementById('form-error');
+    const formSuccess = document.getElementById('form-success');
+    const resetFormBtn = document.getElementById('reset-form-btn');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('full-name').value.trim();
+      const company = document.getElementById('company-name').value.trim();
+      const info = document.getElementById('contact-info').value.trim();
+
+      if (!name || !company || !info) {
+        formError.classList.remove('hidden');
+        return;
+      }
+
+      formError.classList.add('hidden');
+      contactForm.classList.add('hidden');
+      formSuccess.classList.remove('hidden');
+    });
+
+    resetFormBtn.addEventListener('click', () => {
+      contactForm.reset();
+      formSuccess.classList.add('hidden');
+      contactForm.classList.remove('hidden');
+    });
+
+    // 5. IntersectionObserver Scroll Reveal Animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
